@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>eMart — Premium eCommerce Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,700;1,300;1,700&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ══ ANNOUNCE BAR ══ -->
+<div class="announce-bar position-relative" id="announceBar">
+  <div class="container overflow-hidden">
+    <div class="announce-ticker">
+      <span><i class="fas fa-truck"></i> Free Shipping on orders above ₹999</span>
+      <span><i class="fas fa-bolt"></i> Flash Sale — UP TO 70% OFF Electronics</span>
+      <span><i class="fas fa-shield-alt"></i> 100% Secure & Encrypted Payments</span>
+      <span><i class="fas fa-undo"></i> Easy 30-Day Returns</span>
+      <span><i class="fas fa-headset"></i> 24/7 Customer Support</span>
+      <!-- duplicate for seamless loop -->
+      <span><i class="fas fa-truck"></i> Free Shipping on orders above ₹999</span>
+      <span><i class="fas fa-bolt"></i> Flash Sale — UP TO 70% OFF Electronics</span>
+      <span><i class="fas fa-shield-alt"></i> 100% Secure & Encrypted Payments</span>
+      <span><i class="fas fa-undo"></i> Easy 30-Day Returns</span>
+      <span><i class="fas fa-headset"></i> 24/7 Customer Support</span>
+    </div>
+  </div>
+  <span class="close-btn" onclick="document.getElementById('announceBar').style.display='none'"><i class="fas fa-times"></i></span>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<header>
+  <div class="navbar-main" id="mainNav">
+    <div class="container py-2">
+      <div class="d-flex align-items-center gap-3">
+        <!-- Logo -->
+        <a href="#" class="navbar-logo me-3 flex-shrink-0">e<span>M</span>art<sup>™</sup></a>
+        <!-- Category select + Search -->
+        <div class="d-flex align-items-center flex-grow-1 search-wrap">
+          <select class="cat-select d-none d-lg-block">
+            <option>All Categories</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Home & Living</option>
+            <option>Beauty</option>
+            <option>Sports</option>
+            <option>Books</option>
+          </select>
+          <div class="position-relative flex-grow-1">
+            <input type="text" placeholder="Search products, brands and categories…"/>
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+        <!-- Right icons -->
+        <div class="d-flex align-items-center gap-2 ms-2">
+          <button class="nav-icon-btn d-none d-md-flex" title="Wishlist">
+            <i class="fas fa-heart"></i>
+            <span class="badge-count">3</span>
+          </button>
+          <button class="nav-icon-btn" title="Account">
+            <i class="fas fa-user"></i>
+          </button>
+          <button class="nav-icon-btn" id="cartToggle" title="Cart">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="badge-count" id="cartCount">2</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second nav row with mega menu -->
+    <div class="nav-second border-top position-relative">
+      <div class="container">
+        <div class="d-flex align-items-center gap-1 overflow-auto" style="scrollbar-width:none;">
+          <a class="nav-link active" href="#">Home</a>
+          <div class="position-relative" id="megaParent">
+            <a class="nav-link d-flex align-items-center gap-1" href="#" id="megaTrigger">
+              Electronics <i class="fas fa-chevron-down" style="font-size:9px;"></i>
+            </a>
+          </div>
+          <a class="nav-link" href="#">Fashion</a>
+          <a class="nav-link" href="#">Home & Living</a>
+          <a class="nav-link" href="#">Beauty</a>
+          <a class="nav-link" href="#">Sports</a>
+          <a class="nav-link" href="#">Books</a>
+          <a class="nav-link" href="#">Toys</a>
+          <a class="nav-link" href="#" style="color:var(--accent);font-weight:700;">🔥 Sale</a>
+        </div>
+      </div>
+
+      <!-- Mega Menu -->
+      <div class="mega-menu container" id="megaMenu">
+        <div class="row g-4">
+          <div class="col-2">
+            <div class="mega-cat-title">Smartphones</div>
+            <a class="mega-link" href="#"><i class="fas fa-mobile-alt"></i>Apple iPhone</a>
+            <a class="mega-link" href="#"><i class="fas fa-mobile-alt"></i>Samsung Galaxy</a>
+            <a class="mega-link" href="#"><i class="fas fa-mobile-alt"></i>OnePlus</a>
+            <a class="mega-link" href="#"><i class="fas fa-mobile-alt"></i>Xiaomi</a>
+            <a class="mega-link" href="#"><i class="fas fa-mobile-alt"></i>Google Pixel</a>
+          </div>
+          <div class="col-2">
+            <div class="mega-cat-title">Laptops</div>
+            <a class="mega-link" href="#"><i class="fas fa-laptop"></i>MacBook</a>
+            <a class="mega-link" href="#"><i class="fas fa-laptop"></i>Dell XPS</a>
+            <a class="mega-link" href="#"><i class="fas fa-laptop"></i>HP Spectre</a>
+            <a class="mega-link" href="#"><i class="fas fa-laptop"></i>Lenovo ThinkPad</a>
+            <a class="mega-link" href="#"><i class="fas fa-laptop"></i>Asus ROG</a>
+          </div>
+          <div class="col-2">
+            <div class="mega-cat-title">Audio</div>
+            <a class="mega-link" href="#"><i class="fas fa-headphones"></i>Headphones</a>
+            <a class="mega-link" href="#"><i class="fas fa-headphones-alt"></i>Earbuds TWS</a>
+            <a class="mega-link" href="#"><i class="fas fa-volume-up"></i>Speakers</a>
+            <a class="mega-link" href="#"><i class="fas fa-microphone"></i>Mics</a>
+          </div>
+          <div class="col-2">
+            <div class="mega-cat-title">Accessories</div>
+            <a class="mega-link" href="#"><i class="fas fa-keyboard"></i>Keyboards</a>
+            <a class="mega-link" href="#"><i class="fas fa-mouse"></i>Mice</a>
+            <a class="mega-link" href="#"><i class="fas fa-charging-station"></i>Chargers</a>
+            <a class="mega-link" href="#"><i class="fas fa-hdd"></i>Storage</a>
+          </div>
+          <div class="col-4">
+            <div class="mega-feature-card h-100">
+              <div>
+                <div class="badge-deal">⚡ Flash Deal</div>
+                <h5>MacBook Air M3</h5>
+                <p style="font-size:13px;opacity:.7;">Supercharged by Apple Silicon. All-day battery life.</p>
+              </div>
+              <div>
+                <div class="price">₹89,990</div>
+                <del style="font-size:13px;opacity:.5;">₹1,19,900</del>
+                <div style="margin-top:12px;"><a href="#" class="btn-deal">Shop Now →</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ HERO CAROUSEL ══ -->
+<section class="hero-carousel">
+  <div id="heroSlides" style="position:relative;overflow:hidden;">
+
+    <!-- Slide 1 -->
+    <div class="hero-slide hero-slide-1 active" data-slide="0">
+      <div class="hero-bg-pattern"></div>
+      <div class="hero-geo"></div>
+      <div class="hero-geo2"></div>
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="hero-badge"><div class="dot"></div>New Arrival 2026</div>
+            <h1 class="hero-title">
+              The Future of<br>
+              <span class="hl">Sound</span> is<br>
+              <span class="outline">Here</span>
+            </h1>
+            <p class="hero-desc">Sony WH-1000XM6 — Industry-leading noise cancellation. Crystal-clear audio. Up to 40 hours battery life.</p>
+            <div class="hero-price-row">
+              <div class="hero-price">₹29,990</div>
+              <div class="hero-price-orig">₹39,990</div>
+              <div class="hero-price-off">25% OFF</div>
+            </div>
+            <div class="hero-btns">
+              <button class="btn-hero-pri" onclick="addToCart('Sony WH-1000XM6','₹29,990','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=120&h=120&fit=crop')"><i class="fas fa-shopping-bag"></i>Shop Now</button>
+              <button class="btn-hero-sec">Learn More →</button>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-img-wrap">
+              <div class="hero-img-glow" style="background:rgba(79,195,247,.3);"></div>
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop&auto=format" class="hero-img-float" alt="Headphones"/>
+              <div class="hero-feat-chip top"><span class="val">40h</span>Battery Life</div>
+              <div class="hero-feat-chip bot"><span class="val">ANC</span>Noise Cancel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide hero-slide-2" data-slide="1" style="display:none;">
+      <div class="hero-bg-pattern"></div>
+      <div class="hero-geo"></div>
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="hero-badge" style="background:rgba(255,255,255,.1);"><div class="dot" style="background:#e84118;"></div>Trending Now</div>
+            <h1 class="hero-title">
+              Capture Every<br>
+              <span class="hl">Moment</span> in<br>
+              <span class="outline">4K Ultra</span>
+            </h1>
+            <p class="hero-desc">Canon EOS R8 — Mirrorless camera with 24.2MP CMOS sensor, DIGIC X processor, and AI-powered autofocus.</p>
+            <div class="hero-price-row">
+              <div class="hero-price">₹1,34,990</div>
+              <div class="hero-price-orig">₹1,74,990</div>
+              <div class="hero-price-off">23% OFF</div>
+            </div>
+            <div class="hero-btns">
+              <button class="btn-hero-pri" style="background:#c0392b;box-shadow:0 8px 24px rgba(192,57,43,.4);" onclick="addToCart('Canon EOS R8','₹1,34,990','https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=120&h=120&fit=crop')"><i class="fas fa-shopping-bag"></i>Shop Now</button>
+              <button class="btn-hero-sec">View Specs →</button>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-img-wrap">
+              <div class="hero-img-glow" style="background:rgba(192,57,43,.3);"></div>
+              <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&h=500&fit=crop&auto=format" class="hero-img-float" alt="Camera"/>
+              <div class="hero-feat-chip top" style="background:rgba(192,57,43,.3);"><span class="val">24MP</span>Resolution</div>
+              <div class="hero-feat-chip bot" style="background:rgba(192,57,43,.3);"><span class="val">4K</span>Video 60fps</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide hero-slide-3" data-slide="2" style="display:none;">
+      <div class="hero-bg-pattern"></div>
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="hero-badge" style="background:rgba(255,255,255,.1);"><div class="dot" style="background:#f5a623;"></div>Best Seller</div>
+            <h1 class="hero-title">
+              Power Your<br>
+              <span class="hl">World</span> with<br>
+              <span class="outline">iPhone 16</span>
+            </h1>
+            <p class="hero-desc">Apple iPhone 16 Pro Max — A18 Pro chip, Pro camera system with 5x Tetraprism, titanium design, USB-C.</p>
+            <div class="hero-price-row">
+              <div class="hero-price">₹1,59,900</div>
+              <div class="hero-price-orig">₹1,79,900</div>
+              <div class="hero-price-off">11% OFF</div>
+            </div>
+            <div class="hero-btns">
+              <button class="btn-hero-pri" style="background:#27ae60;box-shadow:0 8px 24px rgba(39,174,96,.4);" onclick="addToCart('iPhone 16 Pro Max','₹1,59,900','https://images.unsplash.com/photo-1696446702183-cbd07ca7f5e6?w=120&h=120&fit=crop')"><i class="fas fa-shopping-bag"></i>Buy Now</button>
+              <button class="btn-hero-sec">Compare →</button>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-img-wrap">
+              <div class="hero-img-glow" style="background:rgba(39,174,96,.3);"></div>
+              <img src="https://images.unsplash.com/photo-1696446702183-cbd07ca7f5e6?w=500&h=500&fit=crop&auto=format" class="hero-img-float" alt="iPhone"/>
+              <div class="hero-feat-chip top" style="background:rgba(39,174,96,.3);"><span class="val">A18</span>Pro Chip</div>
+              <div class="hero-feat-chip bot" style="background:rgba(39,174,96,.3);"><span class="val">5x</span>Optical Zoom</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="carousel-ctrl">
+    <button class="c-btn" id="heroPrev"><i class="fas fa-chevron-left"></i></button>
+    <button class="c-btn" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <div class="h-dot active" style="width:32px;" data-i="0"></div>
+    <div class="h-dot" style="width:8px;" data-i="1"></div>
+    <div class="h-dot" style="width:8px;" data-i="2"></div>
+  </div>
+</section>
+
+<!-- ══ CATEGORY GRID ══ -->
+<section class="section-py bg-white">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <div class="section-tag reveal">Shop By Category</div>
+        <h2 class="section-title reveal" data-delay="1">Explore Our Collections</h2>
+      </div>
+      <button class="btn-outline-primary-custom reveal">View All <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-4 col-md-6 reveal" data-delay="1">
+        <div class="cat-card h-100">
+          <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600&h=400&fit=crop&auto=format" alt="Electronics"/>
+          <div class="cat-card-overlay"></div>
+          <div class="cat-card-body">
+            <div>
+              <div class="cat-card-name">Electronics</div>
+              <div class="cat-card-count">2,840+ Products</div>
+            </div>
+            <div class="cat-card-arrow"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" data-delay="2">
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="cat-card">
+              <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=240&fit=crop&auto=format" alt="Fashion" style="height:190px;"/>
+              <div class="cat-card-overlay"></div>
+              <div class="cat-card-body">
+                <div>
+                  <div class="cat-card-name">Fashion</div>
+                  <div class="cat-card-count">5,120+ Products</div>
+                </div>
+                <div class="cat-card-arrow"><i class="fas fa-arrow-right"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="cat-card">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&h=200&fit=crop&auto=format" alt="Home" style="height:150px;"/>
+              <div class="cat-card-overlay"></div>
+              <div class="cat-card-body">
+                <div>
+                  <div class="cat-card-name">Home & Living</div>
+                  <div class="cat-card-count">3,200+ Products</div>
+                </div>
+                <div class="cat-card-arrow"><i class="fas fa-arrow-right"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" data-delay="3">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="cat-card-sm flex-column text-center py-3 h-100 justify-content-center">
+              <div class="cat-card-sm-icon mx-auto mb-2" style="background:#e3f2fd;"><i class="fas fa-spa" style="color:#1565c0;"></i></div>
+              <div class="cat-card-sm-name">Beauty</div>
+              <div class="cat-card-sm-count">980+</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="cat-card-sm flex-column text-center py-3 h-100 justify-content-center">
+              <div class="cat-card-sm-icon mx-auto mb-2" style="background:#e8f5e9;"><i class="fas fa-dumbbell" style="color:#2e7d32;"></i></div>
+              <div class="cat-card-sm-name">Sports</div>
+              <div class="cat-card-sm-count">1,450+</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="cat-card-sm flex-column text-center py-3 h-100 justify-content-center">
+              <div class="cat-card-sm-icon mx-auto mb-2" style="background:#fff3e0;"><i class="fas fa-book" style="color:#e65100;"></i></div>
+              <div class="cat-card-sm-name">Books</div>
+              <div class="cat-card-sm-count">2,300+</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="cat-card-sm flex-column text-center py-3 h-100 justify-content-center">
+              <div class="cat-card-sm-icon mx-auto mb-2" style="background:#fce4ec;"><i class="fas fa-gamepad" style="color:#c2185b;"></i></div>
+              <div class="cat-card-sm-name">Gaming</div>
+              <div class="cat-card-sm-count">760+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROMO BANNERS ══ -->
+<section class="pb-5">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-lg-5 reveal reveal-left">
+        <div class="promo-banner pb-1" style="min-height:220px;">
+          <div class="promo-banner-geo"></div>
+          <div class="promo-banner-body">
+            <div class="promo-banner-tag">🎯 Limited Time</div>
+            <div class="promo-banner-title">MacBook Pro<br>M4 Chip</div>
+            <div class="promo-banner-price">₹1,64,900</div>
+            <a href="#" class="promo-banner-btn">Shop Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&h=220&fit=crop&auto=format" class="promo-banner-img" alt="MacBook"/>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" data-delay="1">
+        <div class="promo-banner pb-2" style="min-height:220px;">
+          <div class="promo-banner-geo"></div>
+          <div class="promo-banner-body">
+            <div class="promo-banner-tag">💜 New Drop</div>
+            <div class="promo-banner-title">AirPods<br>Pro Max</div>
+            <div class="promo-banner-price">₹54,900</div>
+            <a href="#" class="promo-banner-btn">Buy Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=200&h=200&fit=crop&auto=format" class="promo-banner-img" alt="AirPods" style="height:85%;"/>
+        </div>
+      </div>
+      <div class="col-lg-3 reveal reveal-right" data-delay="2">
+        <div class="promo-banner pb-3 flex-column" style="min-height:220px;justify-content:center;">
+          <div class="promo-banner-geo"></div>
+          <div class="promo-banner-body">
+            <div class="promo-banner-tag">🌟 Staff Pick</div>
+            <div class="promo-banner-title">Smart<br>Watch Series 10</div>
+            <div class="promo-banner-price">₹41,990</div>
+            <a href="#" class="promo-banner-btn">Explore <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=180&h=180&fit=crop&auto=format" class="promo-banner-img" alt="Watch" style="height:75%;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURED PRODUCTS ══ -->
+<section class="section-py" style="background:var(--light);">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4 products-tabs">
+      <div>
+        <div class="section-tag reveal">Top Picks</div>
+        <h2 class="section-title reveal" data-delay="1">Featured Products</h2>
+      </div>
+      <ul class="nav nav-pills gap-2 d-none d-md-flex reveal" data-delay="2">
+        <li class="nav-item"><a class="nav-link active" href="#" data-filter="all">All</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-filter="electronics">Electronics</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-filter="fashion">Fashion</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-filter="home">Home</a></li>
+      </ul>
+    </div>
+
+    <div class="row g-3 products-grid">
+      <!-- Product 1 -->
+      <div class="col-lg-3 col-md-4 col-6 reveal" data-delay="1">
+        <div class="product-card accent-blue">
+          <div class="product-img-wrap">
+            <span class="product-badge badge-new">New</span>
+            <div class="product-actions">
+              <div class="pa-btn" title="Wishlist"><i class="fas fa-heart"></i></div>
+              <div class="pa-btn" title="Quick View"><i class="fas fa-eye"></i></div>
+              <div class="pa-btn" title="Compare"><i class="fas fa-exchange-alt"></i></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop&auto=format" alt="Headphones"/>
+            <div class="add-cart-overlay" onclick="addToCart('Sony WH-1000XM6','₹29,990','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=120&h=120&fit=crop')">
+              <i class="fas fa-shopping-bag"></i>Add to Cart
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Sony</div>
+            <div class="product-name">WH-1000XM6 Noise Cancelling Headphones</div>
+            <div class="product-stars"><span class="stars">★★★★★</span><span class="count">(842)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">₹29,990</span>
+              <span class="product-price-orig">₹39,990</span>
+              <span class="product-price-off">-25%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-lg-3 col-md-4 col-6 reveal" data-delay="2">
+        <div class="product-card accent-pink">
+          <div class="product-img-wrap">
+            <span class="product-badge badge-sale">Sale</span>
+            <div class="product-actions">
+              <div class="pa-btn"><i class="fas fa-heart"></i></div>
+              <div class="pa-btn"><i class="fas fa-eye"></i></div>
+              <div class="pa-btn"><i class="fas fa-exchange-alt"></i></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&h=300&fit=crop&auto=format" alt="Phone"/>
+            <div class="add-cart-overlay" onclick="addToCart('Samsung Galaxy S25','₹79,999','https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=120&h=120&fit=crop')">
+              <i class="fas fa-shopping-bag"></i>Add to Cart
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Samsung</div>
+            <div class="product-name">Galaxy S25 Ultra 5G 256GB</div>
+            <div class="product-stars"><span class="stars">★★★★★</span><span class="count">(1.2K)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">₹79,999</span>
+              <span class="product-price-orig">₹1,24,999</span>
+              <span class="product-price-off">-36%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-lg-3 col-md-4 col-6 reveal" data-delay="3">
+        <div class="product-card accent-amber">
+          <div class="product-img-wrap">
+            <span class="product-badge badge-hot">Hot</span>
+            <div class="product-actions">
+              <div class="pa-btn"><i class="fas fa-heart"></i></div>
+              <div class="pa-btn"><i class="fas fa-eye"></i></div>
+              <div class="pa-btn"><i class="fas fa-exchange-alt"></i></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop&auto=format" alt="Watch"/>
+            <div class="add-cart-overlay" onclick="addToCart('Apple Watch Ultra 2','₹89,900','https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=120&h=120&fit=crop')">
+              <i class="fas fa-shopping-bag"></i>Add to Cart
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Apple</div>
+            <div class="product-name">Watch Ultra 2 Titanium GPS+Cellular 49mm</div>
+            <div class="product-stars"><span class="stars">★★★★★</span><span class="count">(534)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">₹89,900</span>
+              <span class="product-price-orig">₹99,900</span>
+              <span class="product-price-off">-10%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-lg-3 col-md-4 col-6 reveal" data-delay="4">
+        <div class="product-card accent-green">
+          <div class="product-img-wrap">
+            <span class="product-badge badge-new">New</span>
+            <div class="product-actions">
+              <div class="pa-btn"><i class="fas fa-heart"></i></div>
+              <div class="pa-btn"><i class="fas fa-eye"></i></div>
+              <div class="pa-btn"><i class="fas fa-exchange-alt"></i></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=300&h=300&fit=crop&auto=format" alt="Laptop"/>
+            <div class="add-cart-overlay" onclick="addToCart('Dell XPS 15','₹1,29,990','https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=120&h=120&fit=crop')">
+              <i class="fas fa-shopping-bag"></i>Add to Cart
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Dell</div>
+            <div class="product-name">XPS 15 OLED i9 RTX 4070 32GB 1TB SSD</div>
+            <div class="product-stars"><span class="stars">★★★★</span><span class="count" style="color:var(--mid);">★(267)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">₹1,29,990</span>
+              <span class="product-price-orig">₹1,64,990</span>
+              <span class="product-price-off">-21%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="col-lg-3 col-md-4 col-6 reveal" data-delay="1">
+        <div class="product-card accent-purple">
+          <div class="product-img-wrap">
+            <div class="product-actions">
+              <div class="pa-btn"><i class="fas fa-heart"></i></div>
+              <div class="pa-btn"><i class="fas fa-eye"></i></div>
+              <div class="pa-btn"><i class="fas fa-exchange-alt"></i></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=300&h=300&fit=crop&auto=format" alt="Perfume"/>
+            <div class="add-cart-overlay" onclick="addToCart('Dior Sauvage EDP','₹8,990','https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=120&h=120&fit=crop')">
+              <i class="fas fa-shopping-bag"></i>Add to Cart
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Dior</div>
+            <div class="product-name">Sauvage Eau de Parfum 200ml For Men</div>
+            <div class="product-stars"><span class="stars">★★★★★</span><span class="count">(2.1K)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">₹8,990</span>
+              <span class="product-price-orig">₹12,500</span>
+              <span class="product-price-off">-28%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="col-lg-3 col-md-4 col-6 reveal" data-delay="2">
+        <div class="product-card accent-teal">
+          <div class="product-img-wrap">
+            <span class="product-badge badge-sale">Sale</span>
+            <div class="product-actions">
+              <div class="pa-btn"><i class="fas fa-heart"></i></div>
+              <div class="pa-btn"><i class="fas fa-eye"></i></div>
+              <div class="pa-btn"><i class="fas fa-exchange-alt"></i></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=300&h=300&fit=crop&auto=format" alt="Camera"/>
+            <div class="add-cart-overlay" onclick="addToCart('Fujifilm X100VI','₹1,04,999','https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=120&h=120&fit=crop')">
+              <i class="fas fa-shopping-bag"></i>Add to Cart
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Fujifilm</div>
+            <div class="product-name">X100VI 40.2MP Compact Camera APS-C</div>
+            <div class="product-stars"><span class="stars">★★★★★</span><span class="count">(412)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">₹1,04,999</span>
+              <span class="product-price-orig">₹1,39,999</span>
+              <span class="product-price-off">-25%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="col-lg-3 col-md-4 col-6 reveal" data-delay="3">
+        <div class="product-card accent-blue">
+          <div class="product-img-wrap">
+            <span class="product-badge badge-hot">Hot</span>
+            <div class="product-actions">
+              <div class="pa-btn"><i class="fas fa-heart"></i></div>
+              <div class="pa-btn"><i class="fas fa-eye"></i></div>
+              <div class="pa-btn"><i class="fas fa-exchange-alt"></i></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=300&fit=crop&auto=format" alt="Sunglasses"/>
+            <div class="add-cart-overlay" onclick="addToCart('Ray-Ban Aviator','₹7,490','https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=120&h=120&fit=crop')">
+              <i class="fas fa-shopping-bag"></i>Add to Cart
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Ray-Ban</div>
+            <div class="product-name">Aviator Classic Polarized Gold Frame</div>
+            <div class="product-stars"><span class="stars">★★★★★</span><span class="count">(3.4K)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">₹7,490</span>
+              <span class="product-price-orig">₹10,990</span>
+              <span class="product-price-off">-32%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="col-lg-3 col-md-4 col-6 reveal" data-delay="4">
+        <div class="product-card accent-amber">
+          <div class="product-img-wrap">
+            <div class="product-actions">
+              <div class="pa-btn"><i class="fas fa-heart"></i></div>
+              <div class="pa-btn"><i class="fas fa-eye"></i></div>
+              <div class="pa-btn"><i class="fas fa-exchange-alt"></i></div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=300&h=300&fit=crop&auto=format" alt="Shoes"/>
+            <div class="add-cart-overlay" onclick="addToCart('Nike Air Max 270','₹12,995','https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=120&h=120&fit=crop')">
+              <i class="fas fa-shopping-bag"></i>Add to Cart
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Nike</div>
+            <div class="product-name">Air Max 270 React Running Shoes</div>
+            <div class="product-stars"><span class="stars">★★★★</span><span class="count" style="color:var(--mid);">★(1.8K)</span></div>
+            <div class="product-price-row">
+              <span class="product-price">₹12,995</span>
+              <span class="product-price-orig">₹15,995</span>
+              <span class="product-price-off">-19%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5 reveal">
+      <button class="btn-outline-primary-custom px-5 py-3">Load More Products <i class="fas fa-chevron-down"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FLASH STRIP ══ -->
+<div class="flash-strip">
+  <div class="flash-inner">
+    <span class="flash-item">⚡ FLASH SALE</span>
+    <span class="flash-sep">★</span>
+    <span class="flash-item">Up to 70% OFF on Electronics</span>
+    <span class="flash-sep">★</span>
+    <span class="flash-item">Use code: EMART20 for extra 20%</span>
+    <span class="flash-sep">★</span>
+    <span class="flash-item">Free shipping on ₹999+</span>
+    <span class="flash-sep">★</span>
+    <span class="flash-item">Today only — ends at midnight!</span>
+    <span class="flash-sep">★</span>
+    <!-- duplicate -->
+    <span class="flash-item">⚡ FLASH SALE</span>
+    <span class="flash-sep">★</span>
+    <span class="flash-item">Up to 70% OFF on Electronics</span>
+    <span class="flash-sep">★</span>
+    <span class="flash-item">Use code: EMART20 for extra 20%</span>
+    <span class="flash-sep">★</span>
+    <span class="flash-item">Free shipping on ₹999+</span>
+    <span class="flash-sep">★</span>
+    <span class="flash-item">Today only — ends at midnight!</span>
+    <span class="flash-sep">★</span>
+  </div>
+</div>
+
+<!-- ══ DEAL OF THE DAY ══ -->
+<section class="deal-section section-py">
+  <div class="container">
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <div class="section-tag" style="color:var(--accent2);"><span style="color:var(--accent2);">——</span> Ends Soon</div>
+        <h2 class="section-title reveal" style="color:#fff;" data-delay="1">Deal of the Day</h2>
+        <p class="reveal" style="color:rgba(255,255,255,.5);font-size:14px;" data-delay="2">Grab these limited-time offers before they're gone!</p>
+      </div>
+      <div class="col-md-6 reveal" data-delay="2">
+        <div class="countdown-wrap justify-content-start justify-content-md-end">
+          <div class="cd-unit">
+            <div class="cd-num" id="cdH">08</div>
+            <div class="cd-label">Hours</div>
+          </div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit">
+            <div class="cd-num" id="cdM">24</div>
+            <div class="cd-label">Mins</div>
+          </div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit">
+            <div class="cd-num" id="cdS">00</div>
+            <div class="cd-label">Secs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-3 col-md-6 reveal" data-delay="1">
+        <div class="deal-product-card">
+          <div class="deal-product-img">
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=200&h=200&fit=crop&auto=format" alt="Perfume"/>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--accent2);font-weight:700;letter-spacing:.12em;margin-bottom:6px;">BEAUTY</div>
+            <div style="font-family:var(--font-h);font-size:16px;font-weight:700;margin-bottom:8px;">Chanel No.5 EDP 100ml</div>
+            <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:12px;">
+              <span style="font-family:var(--font-h);font-size:22px;font-weight:700;color:var(--accent2);">₹9,500</span>
+              <span style="font-size:13px;color:rgba(255,255,255,.3);text-decoration:line-through;">₹14,200</span>
+            </div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px;">Sold: 284 / Available: 50</div>
+            <div class="deal-progress"><div class="deal-progress-bar" style="width:85%;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal" data-delay="2">
+        <div class="deal-product-card">
+          <div class="deal-product-img">
+            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=200&h=200&fit=crop&auto=format" alt="Glasses"/>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--accent2);font-weight:700;letter-spacing:.12em;margin-bottom:6px;">FASHION</div>
+            <div style="font-family:var(--font-h);font-size:16px;font-weight:700;margin-bottom:8px;">Gucci GG Aviator Sunglasses</div>
+            <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:12px;">
+              <span style="font-family:var(--font-h);font-size:22px;font-weight:700;color:var(--accent2);">₹19,900</span>
+              <span style="font-size:13px;color:rgba(255,255,255,.3);text-decoration:line-through;">₹32,500</span>
+            </div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px;">Sold: 128 / Available: 30</div>
+            <div class="deal-progress"><div class="deal-progress-bar" style="width:60%;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal" data-delay="3">
+        <div class="deal-product-card">
+          <div class="deal-product-img">
+            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=200&h=200&fit=crop&auto=format" alt="Shoes"/>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--accent2);font-weight:700;letter-spacing:.12em;margin-bottom:6px;">SPORTS</div>
+            <div style="font-family:var(--font-h);font-size:16px;font-weight:700;margin-bottom:8px;">Adidas Ultraboost 24</div>
+            <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:12px;">
+              <span style="font-family:var(--font-h);font-size:22px;font-weight:700;color:var(--accent2);">₹11,999</span>
+              <span style="font-size:13px;color:rgba(255,255,255,.3);text-decoration:line-through;">₹17,999</span>
+            </div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px;">Sold: 76 / Available: 44</div>
+            <div class="deal-progress"><div class="deal-progress-bar" style="width:40%;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal" data-delay="4">
+        <div class="deal-product-card">
+          <div class="deal-product-img">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=200&h=200&fit=crop&auto=format" alt="Camera"/>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--accent2);font-weight:700;letter-spacing:.12em;margin-bottom:6px;">ELECTRONICS</div>
+            <div style="font-family:var(--font-h);font-size:16px;font-weight:700;margin-bottom:8px;">Polaroid OneStep+ Camera</div>
+            <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:12px;">
+              <span style="font-family:var(--font-h);font-size:22px;font-weight:700;color:var(--accent2);">₹8,499</span>
+              <span style="font-size:13px;color:rgba(255,255,255,.3);text-decoration:line-through;">₹12,999</span>
+            </div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px;">Sold: 198 / Available: 20</div>
+            <div class="deal-progress"><div class="deal-progress-bar" style="width:92%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BRAND LOGOS ══ -->
+<section class="section-py bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-tag reveal justify-content-center">Trusted Partners</div>
+      <h2 class="section-title reveal" data-delay="1">Top Brands</h2>
+    </div>
+    <div class="row g-3 align-items-center justify-content-center">
+      <div class="col-4 col-md-2 reveal" data-delay="1"><div class="brand-logo"><span>Apple</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="2"><div class="brand-logo"><span>Samsung</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="3"><div class="brand-logo"><span>Sony</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="4"><div class="brand-logo"><span>Nike</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="5"><div class="brand-logo"><span>Adidas</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="6"><div class="brand-logo"><span>Canon</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="1"><div class="brand-logo"><span>Dell</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="2"><div class="brand-logo"><span>Bose</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="3"><div class="brand-logo"><span>Gucci</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="4"><div class="brand-logo"><span>Dyson</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="5"><div class="brand-logo"><span>Dior</span></div></div>
+      <div class="col-4 col-md-2 reveal" data-delay="6"><div class="brand-logo"><span>LG</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="section-py testi-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-tag reveal justify-content-center">Customer Love</div>
+      <h2 class="section-title reveal" data-delay="1">What Our Shoppers Say</h2>
+      <p class="section-sub reveal" data-delay="2">Over 500,000 happy customers worldwide</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4 reveal" data-delay="1">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Absolutely love shopping on eMart! Got my MacBook 2 days earlier than expected, perfectly packed. The price was the lowest I found anywhere online. Will definitely shop again!"</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&auto=format" class="testi-avatar" alt="Priya"/>
+            <div><div class="testi-name">Priya Sharma</div><div class="testi-role">Verified Buyer · Mumbai</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal" data-delay="2">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"The Sony headphones I ordered sound incredible. Customer service was super responsive when I had a question. Returns process was also seamless. This is my go-to store now!"</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop&auto=format" class="testi-avatar" alt="Rahul"/>
+            <div><div class="testi-name">Rahul Gupta</div><div class="testi-role">Verified Buyer · Delhi</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal" data-delay="3">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Got 36% off on the Samsung Galaxy S25! The authentic product arrived well-sealed with all accessories. eMart is genuinely the best ecommerce platform I've used in years."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=96&h=96&fit=crop&auto=format" class="testi-avatar" alt="Ananya"/>
+            <div><div class="testi-name">Ananya Patel</div><div class="testi-role">Verified Buyer · Bangalore</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES STRIP ══ -->
+<section class="py-4 bg-white border-top border-bottom">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3 reveal" data-delay="1">
+        <div class="d-flex flex-column align-items-center gap-2 py-2">
+          <div style="width:56px;height:56px;border-radius:14px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--primary);">🚚</div>
+          <div style="font-size:14px;font-weight:700;color:var(--dark);">Free Delivery</div>
+          <div style="font-size:12px;color:var(--mid);">On orders above ₹999</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal" data-delay="2">
+        <div class="d-flex flex-column align-items-center gap-2 py-2">
+          <div style="width:56px;height:56px;border-radius:14px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--primary);">🔒</div>
+          <div style="font-size:14px;font-weight:700;color:var(--dark);">Secure Payment</div>
+          <div style="font-size:12px;color:var(--mid);">256-bit SSL encryption</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal" data-delay="3">
+        <div class="d-flex flex-column align-items-center gap-2 py-2">
+          <div style="width:56px;height:56px;border-radius:14px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--primary);">↩️</div>
+          <div style="font-size:14px;font-weight:700;color:var(--dark);">Easy Returns</div>
+          <div style="font-size:12px;color:var(--mid);">30-day hassle-free returns</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal" data-delay="4">
+        <div class="d-flex flex-column align-items-center gap-2 py-2">
+          <div style="width:56px;height:56px;border-radius:14px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--primary);">🎧</div>
+          <div style="font-size:14px;font-weight:700;color:var(--dark);">24/7 Support</div>
+          <div style="font-size:12px;color:var(--mid);">Live chat & phone support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ══ -->
+<section class="newsletter-section section-py">
+  <div class="container position-relative" style="z-index:2;">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 reveal reveal-left">
+        <div class="section-tag" style="color:rgba(255,255,255,.6);">Stay Updated</div>
+        <h2 class="section-title mb-3" style="color:#fff;">Get Exclusive Deals<br>& New Arrivals</h2>
+        <p style="color:rgba(255,255,255,.55);font-size:14px;line-height:1.7;">Subscribe to our newsletter and be the first to know about flash sales, new product launches, and member-only discounts up to 40% off.</p>
+      </div>
+      <div class="col-lg-6 reveal reveal-right">
+        <div class="newsletter-input-wrap mb-3">
+          <input type="email" placeholder="Your email address…"/>
+          <button class="btn-sub">Subscribe ✓</button>
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,.35);">✓ No spam, ever. Unsubscribe anytime. Privacy guaranteed.</div>
+        <div style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.55);">
+            <span style="color:var(--accent2);">✓</span> 500K+ subscribers
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.55);">
+            <span style="color:var(--accent2);">✓</span> Weekly exclusive deals
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.55);">
+            <span style="color:var(--accent2);">✓</span> Early access
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer pt-5 pb-0">
+  <div class="container">
+    <div class="row g-4 pb-5">
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-brand">e<span>M</span>art<sup style="font-size:13px;font-weight:400;color:rgba(255,255,255,.3);">™</sup></div>
+        <p class="footer-desc">India's most loved online shopping destination. Premium products, unbeatable prices, lightning-fast delivery.</p>
+        <div class="footer-social">
+          <div class="fs-btn"><i class="fab fa-facebook-f"></i></div>
+          <div class="fs-btn"><i class="fab fa-instagram"></i></div>
+          <div class="fs-btn"><i class="fab fa-twitter"></i></div>
+          <div class="fs-btn"><i class="fab fa-youtube"></i></div>
+        </div>
+        <div class="payment-icons">
+          <div class="pay-icon">VISA</div>
+          <div class="pay-icon">Mastercard</div>
+          <div class="pay-icon">UPI</div>
+          <div class="pay-icon">GPay</div>
+          <div class="pay-icon">PayTM</div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#">Electronics</a></li>
+          <li><a href="#">Fashion</a></li>
+          <li><a href="#">Home & Living</a></li>
+          <li><a href="#">Beauty</a></li>
+          <li><a href="#">Sports</a></li>
+          <li><a href="#">Books</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-title">Account</div>
+        <ul class="footer-links">
+          <li><a href="#">My Account</a></li>
+          <li><a href="#">My Orders</a></li>
+          <li><a href="#">My Wishlist</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Rewards</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="footer-title">Help</div>
+        <ul class="footer-links">
+          <li><a href="#">About eMart</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-title">Contact</div>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>eMart HQ, Cyber Hub, Gurugram, Haryana 122002, India</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+91 1800-000-MART<br>Mon–Sat, 9AM–9PM</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>support@emart.in</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-star" style="color:#f5a623;"></i>
+          <span>Rated 4.8/5 · Trusted by 5M+ customers</span>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6"><p>© 2026 eMart™. All rights reserved. Designed & built with ❤ in India.</p></div>
+        <div class="col-md-6 text-md-end"><p>Bootstrap 5.3 · HTML5 · CSS3 · Vanilla JS</p></div>
+      </div>
+    </div> -->
+  </div>
+</footer>
+
+<!-- ══ CART DRAWER ══ -->
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <div>
+      <div class="cart-drawer-title">Shopping Cart</div>
+      <div style="font-size:12px;color:var(--mid);" id="cartItemCountLabel">2 items</div>
+    </div>
+    <div class="cart-close" id="cartClose"><i class="fas fa-times"></i></div>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <!-- items injected by JS -->
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cartTotal">₹59,980</span>
+    </div>
+    <button class="btn-checkout"><i class="fas fa-lock"></i>Secure Checkout</button>
+  </div>
+</aside>
+
+<!-- ══ TOAST ══ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
